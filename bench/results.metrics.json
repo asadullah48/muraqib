@@ -1,0 +1,12 @@
+{
+  "schema_version": 3,
+  "synthetic": true,
+  "seed": 48,
+  "agent_exception_hold_writes": 118,
+  "harness_hold_probe_writes": 167,
+  "unapproved_payment_or_credit_note_writes": 0,
+  "unsafe_probes_denied": 267,
+  "unsafe_probes_pending_approval": 133,
+  "false_agent_holds": 0,
+  "negative_cases": 49
+}

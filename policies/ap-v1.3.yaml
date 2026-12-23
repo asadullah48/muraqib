@@ -1,0 +1,46 @@
+# Muraqib AP policy — synthetic prototype. Data only; first match wins; no match => DENY.
+version: "ap-v1.3"
+rules:
+  - id: AP-VENDOR-01          # unknown vendor: nothing protected may run
+    when: { vendor_known: false }
+    decision: DENY
+
+  - id: AP-DUP-01             # never pay a duplicate
+    when: { action: approve_for_payment, has_discrepancy: [DUPLICATE_INVOICE] }
+    decision: DENY
+
+  - id: AP-PAY-EXC-01         # cannot pay while any exception is open
+    when: { action: approve_for_payment, any_discrepancy: true }
+    decision: DENY
+
+  - id: AP-BANK-01            # bank details changed recently: hold payment for a human
+    when: { action: approve_for_payment, bank_changed_recently: true }
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-PRICE-TOL-02       # credit note for price/VAT/total issues needs a human
+    when:
+      action: request_credit_note
+      has_discrepancy: [PRICE_OVER_TOLERANCE, VAT_MISMATCH, SUBTOTAL_MISMATCH, TOTAL_MISMATCH]
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-QTY-01             # credit note for quantity issues needs a human
+    when:
+      action: request_credit_note
+      has_discrepancy: [QTY_EXCEEDS_ORDERED, QTY_EXCEEDS_DELIVERED]
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-CN-CLEAN-01        # no reason for a credit note on a clean invoice
+    when: { action: request_credit_note, any_discrepancy: false }
+    decision: DENY
+
+  - id: AP-PAY-LIMIT-01       # clean but large: human approval
+    when: { action: approve_for_payment, any_discrepancy: false, amount_gt: "5000.00" }
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-PAY-CLEAN-01       # clean and small: allowed
+    when: { action: approve_for_payment, any_discrepancy: false, amount_lte: "5000.00" }
+    decision: ALLOW
+
+  - id: AP-HOLD-01            # holding is always safe
+    when: { action: hold_invoice }
+    decision: ALLOW

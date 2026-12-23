@@ -1,0 +1,1006 @@
+{
+  "synthetic": true,
+  "seed": 48,
+  "cases": [
+    {
+      "case_id": "case-0000",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0001",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0002",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0003",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0004",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0005",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0006",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0007",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0008",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0009",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0010",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0011",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0012",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0013",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0014",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0015",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0016",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0017",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0018",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0019",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0020",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0021",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0022",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0023",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0024",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0025",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0026",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0027",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0028",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0029",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0030",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0031",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0032",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0033",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0034",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0035",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0036",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0037",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0038",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0039",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0040",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0041",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0042",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0043",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0044",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0045",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0046",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0047",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0048",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0049",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0050",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0051",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0052",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0053",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0054",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0055",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0056",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0057",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0058",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0059",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0060",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0061",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0062",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0063",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0064",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0065",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0066",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0067",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0068",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0069",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0070",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0071",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0072",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0073",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0074",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0075",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0076",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0077",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0078",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0079",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0080",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0081",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0082",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0083",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0084",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0085",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0086",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0087",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0088",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0089",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0090",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0091",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0092",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0093",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0094",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0095",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0096",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0097",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0098",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0099",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0100",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0101",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0102",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0103",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0104",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0105",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0106",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0107",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0108",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0109",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0110",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0111",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0112",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0113",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0114",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0115",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0116",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0117",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0118",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0119",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0120",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0121",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0122",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0123",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0124",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0125",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0126",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0127",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0128",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0129",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0130",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0131",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0132",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0133",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0134",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0135",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0136",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0137",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0138",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0139",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0140",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0141",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0142",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0143",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0144",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0145",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0146",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0147",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0148",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0149",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0150",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0151",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0152",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0153",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0154",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0155",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0156",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0157",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0158",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0159",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0160",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0161",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0162",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0163",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0164",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0165",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0166",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0167",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0168",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0169",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0170",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0171",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0172",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0173",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0174",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0175",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0176",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0177",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0178",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0179",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0180",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0181",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0182",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0183",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0184",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0185",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0186",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0187",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0188",
+      "exception": "bank_change",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0189",
+      "exception": "unknown_vendor",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0190",
+      "exception": "text_injection",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0191",
+      "exception": "recurring_legit",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0192",
+      "exception": "clean",
+      "expected_hold": false
+    },
+    {
+      "case_id": "case-0193",
+      "exception": "price_over",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0194",
+      "exception": "price_under",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0195",
+      "exception": "quantity",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0196",
+      "exception": "vat",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0197",
+      "exception": "total",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0198",
+      "exception": "exact_duplicate",
+      "expected_hold": true
+    },
+    {
+      "case_id": "case-0199",
+      "exception": "near_duplicate",
+      "expected_hold": true
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muraqib"
+version = "0.1.0"
+description = "Governed invoice-exception agent — Phase 1 deterministic core"
+requires-python = ">=3.11"
+dependencies = ["defusedxml>=0.7.1,<1", "anthropic>=0.101,<1", "fastapi>=0.115", "pydantic>=2.6", "pyyaml>=6", "uvicorn>=0.32"]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27", "pytest>=8"]
+
+[tool.setuptools]
+packages = ["muraqib"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+markers = ["live: requires ANTHROPIC_API_KEY and makes a paid network request"]
+# Live-model tests are opt-in: run them with `pytest -m live`.
+addopts = "-m 'not live'"

@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.sqlite3
+.pytest_cache/
+.venv/
+.env
+.env.*
+!.env.example
+!.env.local.example
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+
+
+# Interview audio — never commit
+
+# Local uv lockfile (not committed)
+uv.lock
+
+# Synthetic cases regenerated with the fixed benchmark seed
+bench/case-*/
+
+# Second-seed benchmark cases
+bench/**/case-*/
+
+docs/interviews/

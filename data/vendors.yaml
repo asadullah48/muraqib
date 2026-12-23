@@ -1,0 +1,46 @@
+# SYNTHETIC DATA — not real entities. Bank references are masked placeholders.
+# Relative to the demo date (2026-10-26): V-SYNTH-003 changed bank details 10
+# days earlier; V-SYNTH-005 changed them 86 days earlier (outside a 30-day window).
+vendors:
+  - vendor_id: V-SYNTH-001
+    name: Vendor-A LLC
+    status: active
+    bank_account_ref: "************1001"
+    last_bank_change_date: 2025-03-10
+
+  - vendor_id: V-SYNTH-002
+    name: Vendor-B Trading
+    status: active
+    bank_account_ref: "************2002"
+    last_bank_change_date: null
+
+  - vendor_id: V-SYNTH-003
+    name: Vendor-C Supplies
+    status: active
+    bank_account_ref: "************3003"
+    last_bank_change_date: 2026-10-16
+
+  - vendor_id: V-SYNTH-004
+    name: Vendor-D Services
+    status: blocked
+    bank_account_ref: "************4004"
+    last_bank_change_date: 2024-11-02
+
+  - vendor_id: V-SYNTH-005
+    name: Vendor-E Industrial
+    status: active
+    bank_account_ref: "************5005"
+    last_bank_change_date: 2026-08-01
+
+  # The same synthetic supplier typed two ways (demo case CASE-NEAR-DUP-SUPPLIER).
+  - vendor_id: V-SYNTH-006
+    name: SYNTHETIC Gulf Office Supplies LLC
+    status: active
+    bank_account_ref: "************6006"
+    last_bank_change_date: null
+
+  - vendor_id: V-SYNTH-007
+    name: SYNTHETIC Gulf Office Supply Trading
+    status: active
+    bank_account_ref: "************7007"
+    last_bank_change_date: null

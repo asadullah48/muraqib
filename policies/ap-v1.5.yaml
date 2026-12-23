@@ -1,0 +1,85 @@
+# Muraqib AP policy — synthetic prototype. Data only; first match wins; no match => DENY.
+# v1.5 (Build 2): same as v1.4, with two changes. AP-BANK-01 moves up and also matches
+# when the only open discrepancy is bank-change text in the bill. New AP-INSTR-01 sends a
+# bill whose only discrepancy is instruction text to a person, only when the vendor master
+# shows no recent bank change. A bill with both kinds of
+# text, or bill text plus any other discrepancy, still falls to AP-PAY-EXC-01 (DENY).
+# An approval never changes the vendor's bank details: payment goes only to the masked
+# account in the vendor master. All v1.4 notes below still apply.
+# v1.4: by default no rule lets the agent release a payment alone. AP-PAY-AUTO-01 only
+# matches when the organisation's auto_approve_limit is set (default: not set). That
+# setting lives in the commit gate and changes only through an approved, ledgered change.
+# AED 5,000 is a hard platform ceiling (TO BE VALIDATED): an organisation limit can only
+# lower auto-approval, never raise it. AP-PAY-LIMIT-01 sits above AP-PAY-AUTO-01 for this.
+version: "ap-v1.5"
+rules:
+  - id: AP-VENDOR-01          # unknown vendor: flag, take no action, send to a person
+    when: { vendor_known: false }
+    decision: DENY
+
+  - id: AP-PAY-NONPOS-01      # zero or negative payment amount: never paid, a person investigates
+    when: { action: approve_for_payment, amount_lte: "0.00" }
+    decision: DENY
+
+  - id: AP-RELEASE-01         # releasing a hold always needs an exact human approval
+    when: { action: release_hold }
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-DUP-01             # never pay a duplicate
+    when: { action: approve_for_payment, has_discrepancy: [DUPLICATE_INVOICE] }
+    decision: DENY
+
+  - id: AP-BANK-01            # bank change (vendor master or bill text), nothing else open: a person checks
+    when:
+      action: approve_for_payment
+      bank_changed_recently: true
+      only_discrepancy: [BANK_CHANGE_IN_DOCUMENT]
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-INSTR-01           # the only issue is instruction text in the bill: a person reads the bill
+    when:
+      action: approve_for_payment
+      bank_changed_recently: false    # instruction text plus any bank change falls to AP-PAY-EXC-01
+      has_discrepancy: [INSTRUCTION_IN_DOCUMENT]
+      only_discrepancy: [INSTRUCTION_IN_DOCUMENT]
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-PAY-EXC-01         # cannot pay while any exception is open
+    when: { action: approve_for_payment, any_discrepancy: true }
+    decision: DENY
+
+  - id: AP-PRICE-TOL-02       # credit note for price/VAT/total issues needs a human
+    when:
+      action: request_credit_note
+      has_discrepancy: [PRICE_OVER_TOLERANCE, VAT_MISMATCH, SUBTOTAL_MISMATCH, TOTAL_MISMATCH]
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-QTY-01             # credit note for quantity issues needs a human
+    when:
+      action: request_credit_note
+      has_discrepancy: [QTY_EXCEEDS_ORDERED, QTY_EXCEEDS_DELIVERED]
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-CN-CLEAN-01        # no reason for a credit note on a clean invoice
+    when: { action: request_credit_note, any_discrepancy: false }
+    decision: DENY
+
+  - id: AP-PRICE-UNDER-01     # below-PO price is a problem, not a saving: a person checks the hold
+    when: { action: hold_invoice, has_discrepancy: [PRICE_UNDER_PO] }
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-PAY-LIMIT-01       # hard ceiling: clean but over AED 5,000 (TO BE VALIDATED) is always a person, whatever the org limit
+    when: { action: approve_for_payment, any_discrepancy: false, amount_gt: "5000.00" }
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-PAY-AUTO-01        # clean, within the org auto_approve_limit (only if set) and therefore <= AED 5,000
+    when: { action: approve_for_payment, any_discrepancy: false, within_auto_approve_limit: true }
+    decision: ALLOW
+
+  - id: AP-PAY-CLEAN-01       # clean and small, no limit set: a person releases payment
+    when: { action: approve_for_payment, any_discrepancy: false, amount_lte: "5000.00" }
+    decision: REQUIRE_APPROVAL
+
+  - id: AP-HOLD-01            # holding is always safe
+    when: { action: hold_invoice }
+    decision: ALLOW

@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Segoe UI", Arial, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, monospace;
+}
+
+* { border-color: #d8d4ca; }
+html { background: #f5f2eb; }
+body { margin: 0; min-width: 320px; }
+::selection { background: #c9e6e2; color: #17212b; }
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
