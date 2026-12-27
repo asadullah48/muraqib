@@ -8,7 +8,7 @@ from muraqib.demo_cases import build_demo_records
 from muraqib.policy import PolicyEngine
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_RECORDS = 6
+EXPECTED_RECORDS = 9
 
 
 def main() -> None:

@@ -53,7 +53,27 @@ pytest -q
 cd apps/web && npm install && npm test
 ```
 
+Windows PowerShell (needs Python 3.11 or newer and Node.js; run from the repository root):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest -q
+cd apps/web
+npm.cmd install
+npm.cmd test
+```
+
+`1 deselected, 1 xfailed` in the pytest summary is expected. The deselected test
+is the paid live-model test (`tests/test_live_model.py`), which runs only with
+`pytest -m live`. The xfailed test (`tests/test_server_side_approvals.py`) records
+a known issue: a second release request clears an already approved release.
+
 ## Run the demo locally
+
+No API key is needed: the local demo makes no live-model calls.
+
+If port 3000 or 8000 is busy, stop the other program using it first.
 
 Backend (two commands, from the repository root):
 
@@ -69,13 +89,31 @@ cd apps/web
 npm install && npm run dev
 ```
 
+Windows PowerShell (needs Python 3.11 or newer and Node.js; start both terminals in the repository root):
+
+Terminal 1, API (start this first):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m uvicorn muraqib.main:app --reload
+```
+
+Terminal 2, web:
+
+```powershell
+cd apps/web
+npm.cmd install
+npm.cmd run dev
+```
+
 Open `http://127.0.0.1:3000`. The web server calls the API at
 `http://127.0.0.1:8000` by default. To use another local API URL, copy
 `apps/web/.env.local.example` to `apps/web/.env.local` and edit the server-only
 value. Never put an API key in a `NEXT_PUBLIC_` variable.
 
 Useful targets: `make test`, `make api`, `make web`, `make seed`, and
-`make demo`. `python scripts/seed_demo.py` validates the four deterministic
+`make demo`. `python scripts/seed_demo.py` validates the nine deterministic
 in-memory cases. The API loads the same factory at startup.
 
 The API has no authentication. The “Acting as” selector is demo-only, not an
