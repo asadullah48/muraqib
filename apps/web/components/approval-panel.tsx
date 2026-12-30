@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { EvidenceView } from "@/components/evidence-view";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { formatTime } from "@/lib/format-time";
 import type { ApprovalReason, CaseDetail } from "@/lib/types";
 
 export function ApprovalPanel({ detail: serverDetail }: { detail: CaseDetail }) {
@@ -42,7 +43,7 @@ export function ApprovalPanel({ detail: serverDetail }: { detail: CaseDetail }) 
       });
       const result = await response.json();
       if (!response.ok) {
-        if (response.status === 409) router.refresh();
+        if (response.status === 409 || response.status === 401) router.refresh();
         throw new Error(result.detail ?? `Request failed (${response.status})`);
       }
       setMessage(result.outcome ? `${result.outcome}: ${result.reason}` : "Server-side approval state updated.");
@@ -71,7 +72,7 @@ export function ApprovalPanel({ detail: serverDetail }: { detail: CaseDetail }) 
               <div><dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Action</dt><dd className="mt-1 font-mono font-bold text-teal">{detail.proposal.action}</dd></div>
               <div><dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Amount</dt><dd className="mt-1 text-lg font-bold">{detail.proposal.currency} {detail.proposal.amount}</dd></div>
               <div><dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Vendor</dt><dd className="mt-1 font-mono text-sm">{detail.proposal.vendor_id}</dd></div>
-              <div><dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Expiry</dt><dd className="mt-1 text-sm">{detail.approval ? new Date(detail.approval.expires_at).toLocaleString() : "Created server-side with approval"}</dd></div>
+              <div><dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Expiry</dt><dd className="mt-1 text-sm">{detail.approval ? formatTime(detail.approval.expires_at) : "Created server-side with approval"}</dd></div>
               <div className="sm:col-span-2"><dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Proposal hash</dt><dd className="mt-2 break-all border border-line bg-stone-50 p-3 font-mono text-xs leading-5">{detail.proposal.proposal_hash}</dd></div>
             </dl>
           </CardContent>
@@ -85,10 +86,10 @@ export function ApprovalPanel({ detail: serverDetail }: { detail: CaseDetail }) 
                 <div><dt className="text-slate-500">Decision</dt><dd className="mt-1 font-bold">{detail.approval.decision}</dd></div>
                 <div><dt className="text-slate-500">Approver</dt><dd className="mt-1 font-mono">{detail.approval.approver_id}</dd></div>
                 <div><dt className="text-slate-500">Reason code</dt><dd className="mt-1">{detail.approval.reason_code}{detail.approval.reason_note ? `: ${detail.approval.reason_note}` : ""}</dd></div>
-                <div><dt className="text-slate-500">Evidence shown</dt><dd className="mt-1">{detail.approval.shown_at ? new Date(detail.approval.shown_at).toLocaleString() : "Not recorded"}</dd></div>
-                <div><dt className="text-slate-500">Decided</dt><dd className="mt-1">{detail.approval.decided_at ? new Date(detail.approval.decided_at).toLocaleString() : "Not recorded"}</dd></div>
-                <div><dt className="text-slate-500">Approved</dt><dd className="mt-1">{new Date(detail.approval.approved_at).toLocaleString()}</dd></div>
-                <div><dt className="text-slate-500">Revoked</dt><dd className="mt-1">{detail.approval.revoked_at ? new Date(detail.approval.revoked_at).toLocaleString() : "No"}</dd></div>
+                <div><dt className="text-slate-500">Evidence shown</dt><dd className="mt-1">{detail.approval.shown_at ? formatTime(detail.approval.shown_at) : "Not recorded"}</dd></div>
+                <div><dt className="text-slate-500">Decided</dt><dd className="mt-1">{detail.approval.decided_at ? formatTime(detail.approval.decided_at) : "Not recorded"}</dd></div>
+                <div><dt className="text-slate-500">Approved</dt><dd className="mt-1">{formatTime(detail.approval.approved_at)}</dd></div>
+                <div><dt className="text-slate-500">Revoked</dt><dd className="mt-1">{detail.approval.revoked_at ? formatTime(detail.approval.revoked_at) : "No"}</dd></div>
                 <div className="sm:col-span-2"><dt className="text-slate-500">Reason note</dt><dd className="mt-1 whitespace-pre-wrap">{detail.approval.reason ?? "None recorded"}</dd></div>
               </dl>
             </CardContent>

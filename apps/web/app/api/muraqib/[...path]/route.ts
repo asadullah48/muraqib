@@ -1,21 +1,28 @@
 import type { NextRequest } from "next/server";
 
-const API_BASE = process.env.MURAQIB_API_BASE_URL ?? "http://127.0.0.1:8000";
+import { proxyPath } from "@/lib/proxy-path";
+import { API_BASE, authHeaders } from "@/lib/session";
 
 async function forward(
   request: NextRequest,
   context: { params: Promise<{ path: string[] }> }
 ) {
-  const { path } = await context.params;
-  const target = new URL(`/${path.join("/")}`, API_BASE);
+  const path = proxyPath((await context.params).path);
+  if (!path) return Response.json({ detail: "not found" }, { status: 404 });
+  const target = new URL(path, API_BASE);
   target.search = request.nextUrl.search;
   const body = request.method === "GET" ? undefined : await request.text();
-  const response = await fetch(target, {
-    method: request.method,
-    body,
-    headers: body ? { "content-type": "application/json" } : undefined,
-    cache: "no-store"
-  });
+  let response: Response;
+  try {
+    response = await fetch(target, {
+      method: request.method,
+      body,
+      headers: { ...(await authHeaders()), ...(body ? { "content-type": "application/json" } : {}) },
+      cache: "no-store"
+    });
+  } catch {
+    return Response.json({ detail: "The API server did not answer. Please try again." }, { status: 503 });
+  }
   return new Response(response.body, {
     status: response.status,
     headers: { "content-type": response.headers.get("content-type") ?? "application/json" }

@@ -1,5 +1,6 @@
 import { ArrowRight, Inbox, TriangleAlert } from "lucide-react";
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 
 import { StatusBadge } from "@/components/status-badge";
 import { Card } from "@/components/ui/card";
@@ -12,6 +13,7 @@ export default async function CasesPage() {
   try {
     cases = await api.cases();
   } catch (error) {
+    unstable_rethrow(error); // lets the redirect to the login page through
     return (
       <section aria-labelledby="cases-title">
         <h1 id="cases-title" className="text-3xl font-bold tracking-tight">Invoice exception queue</h1>
@@ -19,7 +21,7 @@ export default async function CasesPage() {
           <TriangleAlert aria-hidden="true" className="mb-3 h-6 w-6 text-amber-800" />
           <h2 className="font-bold text-amber-950">Backend unavailable</h2>
           <p className="mt-1 text-sm text-amber-900">
-            Start the local FastAPI service on port 8000, then reload this page.
+            The API server did not answer. If you run Muraqib locally, start the API on port 8000. Then reload this page.
           </p>
           <p className="mt-3 font-mono text-xs text-amber-900">{error instanceof Error ? error.message : "UNKNOWN"}</p>
         </Card>

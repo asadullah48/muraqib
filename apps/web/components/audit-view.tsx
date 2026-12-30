@@ -15,6 +15,10 @@ export function AuditView({ caseId, entries, initialVerification }: { caseId: st
     setBusy(true);
     try {
       const response = await fetch("/api/muraqib/v1/ledger/verify", { cache: "no-store" });
+      if (!response.ok) {
+        window.location.reload(); // an ended login or stopped server is not a broken chain
+        return;
+      }
       setVerification(await response.json());
     } finally {
       setBusy(false);

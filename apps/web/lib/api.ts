@@ -1,11 +1,16 @@
 import "server-only";
 
+import { notFound, redirect } from "next/navigation";
+
+import { API_BASE, authHeaders, sessionToken } from "@/lib/session";
 import type { CaseDetail, CaseSummary, LedgerEntry } from "@/lib/types";
 
-const API_BASE = process.env.MURAQIB_API_BASE_URL ?? "http://127.0.0.1:8000";
-
 async function getJson<T>(path: string): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, { cache: "no-store" });
+  const response = await fetch(`${API_BASE}${path}`, { cache: "no-store", headers: await authHeaders() });
+  if (response.status === 401) {
+    redirect((await sessionToken()) ? "/login?ended=1" : "/login");
+  }
+  if (response.status === 404) notFound();
   if (!response.ok) {
     throw new Error(`Muraqib API ${response.status}: ${await response.text()}`);
   }

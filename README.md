@@ -21,6 +21,7 @@ The AI investigates and proposes. Every protected action goes through a determin
 | `muraqib/investigator.py` | Read-only investigator contract with typed recommendations and citation validation |
 | `muraqib/anthropic_provider.py` | The only live adapter: Anthropic structured output, synthetic-only gate, bounded calls/retries and usage/cost logs |
 | `muraqib/case_service.py` | In-memory synthetic case workflow; creates server-bound approvals and exposes ledger views |
+| `muraqib/hosted.py` | Password-protected entry point for the hosted judge demo; one separate sandbox per login |
 | `apps/web/` | Next.js 15 review UI for the synthetic queue, evidence, exact approval and audit trail |
 
 ## Payment policy (ap-v1.5)
@@ -116,10 +117,38 @@ Useful targets: `make test`, `make api`, `make web`, `make seed`, and
 `make demo`. `python scripts/seed_demo.py` validates the nine deterministic
 in-memory cases. The API loads the same factory at startup.
 
-The API has no authentication. The “Acting as” selector is demo-only, not an
-identity control: approvals and policy facts are created on the server, but the
-API trusts whatever `actor_id` a request sends. Do not deploy this prototype publicly. It uses synthetic data
-only.
+The local API (`muraqib.main:app`) has no login. The “Acting as” selector is demo-only,
+not an identity control: approvals and policy facts are created on the server, but the
+API trusts whatever `actor_id` a request sends. Never host `muraqib.main:app`. To put the
+demo online, use `muraqib.hosted:app` as described below. Both use synthetic data only.
+
+## Hosted demo for judges
+
+`muraqib/hosted.py` is a separate entry point for a public demo. It serves the same app
+behind one judge login:
+
+- Every API route except `/health` and the login itself needs a login token. The check is
+  in the API, not only in the web screen.
+- The server does not start without `MURAQIB_JUDGE_PASSWORD` (16 characters or more).
+- Each login gets its own copy of the cases, AP stub, commit gate and ledger, so judges
+  cannot change each other's work. **Reset demo** starts a new copy with a new, empty ledger.
+- One judge plays both demo roles with the “Acting as” selector. The login does not prove a
+  role. The separation-of-duties rule is unchanged: the analyst who made the proposal is
+  still refused when they try to approve it.
+- Everything is in memory. A restart or a sleeping free server ends the login and the
+  judge logs in again with fresh cases. Logins end after 12 hours.
+- It makes no live-model calls and needs no AI key. It is a demo, not a production system.
+
+| Where | Setting | Value |
+|---|---|---|
+| API host | Build command | `pip install .` |
+| API host | Start command | `python -m uvicorn muraqib.hosted:app --host 0.0.0.0 --port $PORT` |
+| API host | `MURAQIB_JUDGE_PASSWORD` | a long random password; keep it only in the host's settings |
+| API host | `MURAQIB_JUDGE_USERNAME` | optional; default `judge` |
+| Web host | Root directory | `apps/web` |
+| Web host | `MURAQIB_API_BASE_URL` | the API's `https://` address, with no `/` at the end |
+
+Run exactly one API instance with one worker, because each login lives in that process's memory.
 
 ## Phase 1 exit gate
 
@@ -155,4 +184,5 @@ The single written specification is [docs/spec.md](docs/spec.md). Existing test 
 - [x] Governed commit result, ordered ledger and hash-chain verification UI
 - [x] API adversarial suite covering injection, tampering, approval misuse, concurrency, timeouts, policy failure and ledger tampering
 - [x] Desktop screenshots in [`docs/screens`](docs/screens)
-- [ ] Real authentication, deployment and production data are intentionally out of scope
+- [x] Password-protected hosted entry point for judges, with one sandbox per login
+- [ ] Real user identities and roles, production hosting and production data are intentionally out of scope
